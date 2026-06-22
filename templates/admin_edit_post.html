@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{if .post}}编辑文章{{else}}新建文章{{end}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <h1>{{if .post}}编辑文章{{else}}新建文章{{end}}</h1>
+        
+        <!-- 图片上传区域 -->
+        <div class="image-upload-section">
+            <h3>插入图片</h3>
+            <input type="file" id="imageFile" accept="image/*">
+            <button type="button" class="btn btn-edit" onclick="uploadImage()">上传并插入</button>
+            <p class="hint">上传图片后，图片链接会自动插入到内容中。你也可以手动输入图片地址。</p>
+        </div>
+
+        {{if .post}}
+            <form action="/admin/posts/{{.post.ID}}" method="post">
+        {{else}}
+            <form action="/admin/posts" method="post">
+        {{end}}
+            <h2>中文版本</h2>
+            <label for="title">标题：</label>
+            <input type="text" id="title" name="title" value="{{.post.Title}}" required>
+            
+            <label for="tags">标签（用逗号分隔）：</label>
+            <input type="text" id="tags" name="tags" value="{{.tagsStr}}">
+            
+            <label for="content">内容（支持HTML，可插入图片）：</label>
+            <textarea id="content" name="content" rows="10" required>{{.post.Content}}</textarea>
+
+            <h2 style="margin-top: 30px;">英文版本</h2>
+            <label for="title_en">标题（英文）：</label>
+            <input type="text" id="title_en" name="title_en" value="{{.post.TitleEN}}">
+            
+            <label for="content_en">内容（英文，支持HTML）：</label>
+            <textarea id="content_en" name="content_en" rows="10">{{.post.ContentEN}}</textarea>
+            
+            <button type="submit" class="btn btn-primary">{{if .post}}保存修改{{else}}发布文章{{end}}</button>
+            <a href="/admin/posts" class="btn btn-cancel">取消</a>
+        </form>
+    </div>
+
+    <script>
+        function uploadImage() {
+            const fileInput = document.getElementById('imageFile');
+            const contentTextarea = document.getElementById('content');
+            const contentEnTextarea = document.getElementById('content_en');
+            
+            if (!fileInput.files.length) {
+                alert('请先选择图片');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+
+            fetch('/admin/upload/image', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('上传失败: ' + data.error);
+                } else {
+                    // 在中文内容中插入图片
+                    const imageHtml = '<img src="' + data.url + '" alt="图片" style="max-width: 100%;">\n';
+                    const cursorPos = contentTextarea.selectionStart;
+                    const textBefore = contentTextarea.value.substring(0, cursorPos);
+                    const textAfter = contentTextarea.value.substring(cursorPos);
+                    contentTextarea.value = textBefore + imageHtml + textAfter;
+                    
+                    // 同时在英文内容中插入图片（如果英文内容不为空）
+                    if (contentEnTextarea.value) {
+                        const cursorPosEn = contentEnTextarea.selectionStart;
+                        const textBeforeEn = contentEnTextarea.value.substring(0, cursorPosEn);
+                        const textAfterEn = contentEnTextarea.value.substring(cursorPosEn);
+                        contentEnTextarea.value = textBeforeEn + imageHtml + textAfterEn;
+                    }
+                    
+                    contentTextarea.focus();
+                    alert('图片已插入！');
+                }
+            })
+            .catch(error => {
+                alert('上传失败，请检查网络连接');
+            });
+        }
+    </script>
+</body>
+</html>

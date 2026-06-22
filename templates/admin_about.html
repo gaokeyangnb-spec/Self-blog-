@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理关于信息</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <h1>管理关于信息</h1>
+
+        <div class="admin-nav">
+            <a href="/admin/posts" class="btn btn-edit">文章管理</a>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>当前头像</h3>
+            <img src="{{.about.Avatar}}" alt="当前头像" class="avatar-preview">
+            <form action="/admin/about/avatar" method="post" enctype="multipart/form-data">
+                <label for="avatar">更换头像（支持 jpg/jpeg/png/gif）：</label>
+                <input type="file" id="avatar" name="avatar" accept="image/*" required>
+                <button type="submit" class="btn btn-primary">上传头像</button>
+            </form>
+        </div>
+
+        <form action="/admin/about" method="post" style="margin-top: 30px;">
+            <h2>中文版本</h2>
+            <label for="name">姓名：</label>
+            <input type="text" id="name" name="name" value="{{.about.Name}}" required>
+
+            <label for="bio">简介：</label>
+            <textarea id="bio" name="bio" rows="3">{{.about.Bio}}</textarea>
+
+            <label for="location">所在城市：</label>
+            <input type="text" id="location" name="location" value="{{.about.Location}}">
+
+            <label for="occupation">职业：</label>
+            <input type="text" id="occupation" name="occupation" value="{{.about.Occupation}}">
+
+            <label for="email">邮箱：</label>
+            <input type="email" id="email" name="email" value="{{.about.Email}}">
+
+            <label for="linkedin">LinkedIn 名称：</label>
+            <input type="text" id="linkedin" name="linkedin" value="{{.about.Linkedin}}">
+
+            <label for="linkedin_url">LinkedIn 链接：</label>
+            <input type="text" id="linkedin_url" name="linkedin_url" value="{{.about.LinkedinURL}}">
+
+            <label for="hobbies">爱好（用逗号分隔）：</label>
+            <input type="text" id="hobbies" name="hobbies" value="{{.hobbies}}">
+
+            <label for="paragraph2">第二段内容：</label>
+            <textarea id="paragraph2" name="paragraph2" rows="5">{{.about.Paragraph2}}</textarea>
+
+            <label for="paragraph3">第三段内容：</label>
+            <textarea id="paragraph3" name="paragraph3" rows="5">{{.about.Paragraph3}}</textarea>
+
+            <h2 style="margin-top: 40px;">英文版本</h2>
+            <label for="name_en">姓名（英文）：</label>
+            <input type="text" id="name_en" name="name_en" value="{{.about.NameEN}}">
+
+            <label for="bio_en">简介（英文）：</label>
+            <textarea id="bio_en" name="bio_en" rows="3">{{.about.BioEN}}</textarea>
+
+            <label for="hobbies_en">爱好（英文，用逗号分隔）：</label>
+            <input type="text" id="hobbies_en" name="hobbies_en" value="{{.hobbiesEN}}">
+
+            <label for="paragraph2_en">第二段内容（英文）：</label>
+            <textarea id="paragraph2_en" name="paragraph2_en" rows="5">{{.about.Paragraph2EN}}</textarea>
+
+            <label for="paragraph3_en">第三段内容（英文）：</label>
+            <textarea id="paragraph3_en" name="paragraph3_en" rows="5">{{.about.Paragraph3EN}}</textarea>
+
+            <button type="submit" class="btn btn-primary">保存修改</button>
+            <a href="/about" class="btn btn-cancel">查看中文效果</a>
+            <a href="/about?lang=en" class="btn btn-cancel">查看英文效果</a>
+        </form>
+    </div>
+</body>
+</html>

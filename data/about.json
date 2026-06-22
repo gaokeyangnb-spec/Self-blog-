@@ -1,0 +1,28 @@
+{
+  "name": "高科洋 (Kyle Gao)",
+  "bio": "2004年出生于浙江绍兴，现居杭州，是一名软件工程师",
+  "location": "杭州",
+  "occupation": "软件工程师",
+  "email": "gaokeyangnb@gmail.com",
+  "linkedin": "",
+  "linkedin_url": "",
+  "avatar": "/static/images/avatar.jpg",
+  "paragraph2": "这个网站记录我的思考和随记。",
+  "paragraph3": "如果可以我想变成一个卓越的人，为此我永远坚持下去！",
+  "hobbies": [
+    "旅行",
+    "摄影",
+    "写作",
+    "魔术"
+  ],
+  "name_en": "Kyle Gao",
+  "bio_en": "Born in 2004 in Shaoxing, Zhejiang, now living in Hangzhou, I am a software engineer.",
+  "paragraph2_en": "This website records my travel experiences and thoughts on technology and humanities. During my university years, I had the privilege of reading many high-quality independent blogs that profoundly influenced my life choices. Therefore, I also hope to share my ideas, meet like-minded partners, and continue moving forward through mutual inspiration.",
+  "paragraph3_en": "I believe the meaning of life lies in continuous growth and experience, making one's life free, vast, and worth looking back on; if historical conditions permit, I aspire to participate in technological and social changes, contributing to civilization moving in a direction I consider better.",
+  "hobbies_en": [
+    "Travel",
+    "Photography",
+    "Writing",
+    "Magic"
+  ]
+}

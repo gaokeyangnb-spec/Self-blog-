@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{if isEN .lang}}en{{else}}zh-CN{{end}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{if isEN .lang}}Posts{{else}}文章列表{{end}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="nav-links">
+                <a href="/about{{if isEN .lang}}?lang=en{{end}}" {{if eq .active "about"}}class="active"{{end}}>about</a>
+                <a href="/posts{{if isEN .lang}}?lang=en{{end}}" {{if eq .active "posts"}}class="active"{{end}}>posts</a>
+                <a href="/tags{{if isEN .lang}}?lang=en{{end}}" {{if eq .active "tags"}}class="active"{{end}}>tags</a>
+                <a href="/posts{{if isEN .lang}}{{else}}?lang=en{{end}}" class="lang-switch">{{if isEN .lang}}中文{{else}}english{{end}}</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <h1>{{if isEN .lang}}Posts{{else}}文章{{end}}</h1>
+            {{if .tag}}
+                <p class="tag-filter">{{if isEN .lang}}Tag: {{else}}标签：{{end}}{{.tag}}</p>
+            {{end}}
+            <div class="posts-list">
+                {{range .posts}}
+                    <article class="post-item">
+                        <h2><a href="/posts/{{.ID}}{{if isEN $.lang}}?lang=en{{end}}">{{if isEN $.lang}}{{if .TitleEN}}{{.TitleEN}}{{else}}{{.Title}}{{end}}{{else}}{{.Title}}{{end}}</a></h2>
+                        <p class="post-meta">{{if isEN $.lang}}{{.PublishedAt.Format "January 2, 2006"}}{{else}}{{.PublishedAt.Format "2006年1月2日"}}{{end}} · 
+                            {{range $index, $tag := .Tags}}
+                                {{if $index}}, {{end}}<a href="/tags/{{$tag}}{{if isEN $.lang}}?lang=en{{end}}" class="tag">{{$tag}}</a>
+                            {{end}}
+                        </p>
+                        <p class="post-excerpt">{{if isEN $.lang}}{{if .ContentEN}}{{.ContentEN}}{{else}}{{.Content}}{{end}}{{else}}{{.Content}}{{end}}</p>
+                    </article>
+                {{else}}
+                    <p>{{if isEN .lang}}No posts yet{{else}}暂无文章{{end}}</p>
+                {{end}}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

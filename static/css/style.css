@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 180px;
+    padding: 40px 20px;
+    border-right: 1px solid #eee;
+    position: fixed;
+    height: 100vh;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #000;
+}
+
+.main-content {
+    margin-left: 180px;
+    padding: 60px 80px;
+    max-width: 700px;
+    flex: 1;
+}
+
+.about-section {
+    max-width: 600px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    object-fit: cover;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 25px 0 10px;
+}
+
+h2 a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+h2 a:hover {
+    text-decoration: underline;
+}
+
+p {
+    margin-bottom: 16px;
+    font-size: 15px;
+    color: #444;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+strong {
+    color: #1a1a1a;
+}
+
+.posts-list {
+    margin-top: 20px;
+}
+
+.post-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.post-item:last-child {
+    border-bottom: none;
+}
+
+.post-meta {
+    font-size: 13px;
+    color: #888;
+    margin: 8px 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background-color: #f0f4f8;
+    color: #4a6fa5;
+    border-radius: 3px;
+    font-size: 12px;
+    margin: 2px;
+}
+
+.tag:hover {
+    background-color: #e1e8f0;
+}
+
+.tag-filter {
+    color: #666;
+    font-style: italic;
+}
+
+.post-excerpt {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.post-detail {
+    padding-bottom: 30px;
+}
+
+.post-content {
+    margin-top: 25px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.post-content p {
+    margin-bottom: 20px;
+}
+
+.tags-list {
+    margin-top: 20px;
+}
+
+.tag-item {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #f5f5f5;
+    color: #333;
+    border-radius: 20px;
+    margin: 8px 8px 8px 0;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.tag-item:hover {
+    background-color: #e8e8e8;
+    text-decoration: none;
+}
+
+.tag-count {
+    color: #888;
+    font-weight: normal;
+}
+
+.admin-login {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.admin-login h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.admin-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-login label {
+    font-weight: 500;
+}
+
+.admin-login input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.admin-login button {
+    padding: 12px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.admin-login button:hover {
+    background-color: #0055aa;
+}
+
+.error {
+    color: #dc3545;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.admin-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: #0066cc;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0055aa;
+}
+
+.btn-edit {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #5a6268;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-cancel {
+    background-color: #f5f5f5;
+    color: #333;
+    margin-left: 10px;
+}
+
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+}
+
+.admin-container form {
+    margin-top: 20px;
+}
+
+.admin-container form label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 500;
+}
+
+.admin-container form input,
+.admin-container form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.admin-container form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.admin-container form button {
+    margin-top: 20px;
+}
+
+.btn-cancel:hover {
+    background-color: #e8e8e8;
+}
+
+.posts-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.posts-table th,
+.posts-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.posts-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.admin-container form {
+    margin-top: 20px;
+}
+
+.admin-container form label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 500;
+}
+
+.admin-container form input,
+.admin-container form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.admin-container form textarea {
+    resize: vertical;
+    min-height: 300px;
+}
+
+.admin-container form button {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding: 20px;
+    }
+    
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 30px 20px;
+    }
+    
+    .avatar {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* 语言切换按钮 */
+.lang-switch {
+    margin-top: 20px;
+    color: #888;
+    font-size: 13px;
+}
+
+.lang-switch:hover {
+    color: #0066cc;
+}
+
+/* 图片上传区域 */
+.image-upload-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.image-upload-section h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.image-upload-section input[type="file"] {
+    margin-bottom: 10px;
+}
+
+.hint {
+    color: #666;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* 文章内容中的图片样式 */
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+}
