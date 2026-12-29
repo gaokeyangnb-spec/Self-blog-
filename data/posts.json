@@ -1,24 +1,36 @@
 [
   {
-    "id": "c142d449-1ecb-4f5e-9d50-c69a5e89c489",
-    "title": "这是我的第一篇博客",
-    "title_en": "My First Blog Post",
-    "content": "1111",
-    "content_en": "This is my first blog post content.",
+    "id": "9fe1a55ee8",
+    "title": "留得五湖明月在，不愁无处下金钩",
+    "titleEn": "As long as the bright moon over the Five Lakes remains, there is no worry about having nowhere to cast the golden hook",
+    "content": "<p>留得五湖明月在，不愁无处下金钩</p><p>休别有鱼处，莫恋浅滩头</p><p>早晚有一天我要去到真正能容下我的地方，真正可以让我施展抱负的地方</p>",
+    "contentEn": "",
+    "excerpt": "留得五湖明月在，不愁无处下金钩 休别有鱼处，莫恋浅滩头 早晚有一天我要去到真正能容下我的地方，真正可以让我施展抱负的地方",
+    "category": "诗文",
     "tags": [
-      "1"
+      "诗文"
     ],
-    "published_at": "2026-06-21T23:41:33.4203744+08:00"
+    "date": "2026-06-22",
+    "draft": false,
+    "translation": "none",
+    "createdAt": "2026-06-22T23:32:35.968Z",
+    "updatedAt": "2026-06-22T23:32:35.968Z"
   },
   {
-    "id": "db222461-3516-45e1-9e61-580b87175971",
-    "title": "随记2",
-    "title_en": "1",
-    "content": "\u003cimg src=\"/static/images/posts/1f0e4550-8ee4-4c72-aee5-ec41027d1759.png\" alt=\"图片\" style=\"max-width: 100%;\"\u003e\r\n我在测试图片的效果",
-    "content_en": "1111",
+    "id": "5f1c2b8a3d",
+    "title": "关于身份规划",
+    "titleEn": "About identity planning",
+    "content": "<p>今天意外地知道canada护照是可以方便申请瑞士的工签的，这个是一个未来的可能，未来我可能能通过护照，去到向往已久的瑞士</p>",
+    "contentEn": "<p>Today, I unexpectedly learned that a Canada passport makes it much easier to apply for a Swiss work visa. This is a possibility for the future. In the future, I might be able to use my passport to go to Switzerland, a place I have long dreamed of</p>",
+    "excerpt": "今天意外地知道canada护照是可以方便申请瑞士的工签的，这个是一个未来的可能，未来我可能能通过护照，去到向往已久的瑞士",
+    "category": "身份规划",
     "tags": [
-      "2"
+      "switzer"
     ],
-    "published_at": "2026-06-22T00:04:05.7106126+08:00"
+    "date": "2026-06-22",
+    "draft": false,
+    "translation": "ok",
+    "createdAt": "2026-06-22T22:43:04.452Z",
+    "updatedAt": "2026-06-22T22:43:04.452Z"
   }
 ]

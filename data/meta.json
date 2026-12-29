@@ -1,0 +1,20 @@
+{
+  "siteTitle": "高科洋的博客",
+  "siteSubtitle": "写点想写的，留住想留的。",
+  "siteTitleEn": "Kyle Gao",
+  "siteSubtitleEn": "Notes on life, language and the road ahead.",
+  "about": {
+    "zh": "<p>2004 年出生于浙江绍兴，现居杭州，是一名软件工程师。</p><p>这个网站记录我的思考和随记。</p><p>如果可以，我想变成一个卓越的人，为此我永远坚持下去。</p><p>喜欢：旅行、摄影、写作、魔术。</p>",
+    "en": "<p>Born in Shaoxing, Zhejiang in 2004, now living in Hangzhou. I work as a software engineer.</p><p>This website records my travel experiences and thoughts on technology and humanities. During my university years, I had the privilege of reading many high-quality independent blogs that profoundly influenced my life choices. So I hope to share my ideas here, meet like-minded friends, and keep moving forward together.</p><p>I believe the meaning of life lies in continuous growth and experience — to make one's life free, vast, and worth looking back on. If conditions allow, I aspire to take part in technological and social change.</p><p>Interests: travel, photography, writing, magic.</p>"
+  },
+  "categories": [
+    "身份规划",
+    "诗文",
+    "励志",
+    "语言思考"
+  ],
+  "tags": [
+    "switzer",
+    "诗文"
+  ]
+}
