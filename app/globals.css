@@ -839,23 +839,26 @@ img {
 }
 
 .editor-wrap {
-  margin-top: 16px;
+  margin-top: 0;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.editor-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .editor-toolbar {
-  position: sticky;
-  top: 60px;
-  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  border-top: 1px solid var(--line);
   background: var(--surface);
 }
 
@@ -885,6 +888,14 @@ img {
   color: var(--accent);
 }
 
+.tb-btn.tb-danger {
+  color: #c0392b;
+}
+
+.tb-btn.tb-danger:hover {
+  background: rgba(192, 57, 43, 0.1);
+}
+
 .tb-sep {
   width: 1px;
   height: 18px;
@@ -892,32 +903,50 @@ img {
   background: var(--line);
 }
 
-.editor-wrap .prose,
-.editor-wrap .tiptap {
-  min-height: 380px;
+.editor-area {
+  position: relative;
+  min-height: 400px;
   padding: 20px 22px;
   outline: none;
   font-size: 16.5px;
   line-height: 1.9;
+  cursor: text;
+  caret-color: var(--text);
 }
 
-.tiptap p.is-editor-empty:first-child::before {
+.editor-area.is-empty::before {
   content: attr(data-placeholder);
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  right: 22px;
   color: var(--text-3);
-  float: left;
-  height: 0;
   pointer-events: none;
 }
 
-.tiptap img {
-  display: block;
-  max-width: 100%;
-  margin: 1.2em auto;
+.editor-area img {
   border-radius: 10px;
+  cursor: pointer;
 }
 
-.tiptap img.ProseMirror-selectednode {
+.editor-area img.is-selected {
   outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.img-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 10px;
+  border-top: 1px dashed var(--line-strong);
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+
+.img-tools .muted {
+  font-size: 12px;
 }
 
 .tag-editor {
@@ -1174,10 +1203,14 @@ img {
     gap: 12px;
     font-size: 13px;
   }
-  .editor-wrap .prose,
-  .editor-wrap .tiptap {
+  .editor-area {
     padding: 16px;
     font-size: 16px;
+  }
+  .editor-area.is-empty::before {
+    top: 16px;
+    left: 16px;
+    right: 16px;
   }
   .input-title {
     font-size: 20px;

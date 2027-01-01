@@ -161,8 +161,17 @@ export default function PostForm({ initial, categories, tags }: Props) {
             onChange={(e) => setTitle(e.target.value)}
           />
 
-          <div className="hint" style={{ margin: '8px 0 0' }}>
-            正文支持粘贴截图、拖拽图片进来，图片会自动上传。
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: 10,
+              margin: '20px 0 8px',
+            }}
+          >
+            <label style={{ fontSize: 12.5, color: 'var(--text-3)', letterSpacing: '0.02em' }}>正文</label>
+            <span className="muted">支持粘贴截图、拖拽图片进来，图片会自动上传</span>
           </div>
 
           <RichEditor value={content} onChange={setContent} placeholder="开始写这一篇…" />
